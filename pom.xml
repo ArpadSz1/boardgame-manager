@@ -33,8 +33,7 @@
         <checkstyle.version>14.4.0</checkstyle.version>
         <coverage.minimum>0.60</coverage.minimum>
 	</properties>
-	<dependencies>
-        //localhost:8080/swagger-ui.html
+	<dependencies
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>

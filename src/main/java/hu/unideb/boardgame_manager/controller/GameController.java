@@ -1,12 +1,13 @@
 
 package hu.unideb.boardgame_manager.controller;
 
-import hu.unideb.boardgame_manager.entity.Game;
+import hu.unideb.boardgame_manager.dto.GameRequest;
+import hu.unideb.boardgame_manager.dto.GameResponse;
 import hu.unideb.boardgame_manager.service.GameService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -21,18 +22,20 @@ public class GameController {
     }
 
     @GetMapping
-    public List<Game> getAllGames() {
+    public List<GameResponse> getAllGames() {
         return gameService.getAllGames();
     }
 
     @GetMapping("/{id}")
-    public Game getGameById(@PathVariable Long id) {
+    public GameResponse getGameById(@PathVariable Long id) {
         return gameService.getGameById(id);
     }
 
     @PostMapping
-    public ResponseEntity<Game> createGame(@Valid @RequestBody Game game) {
-        Game createdGame = gameService.createGame(game);
+    public ResponseEntity<GameResponse> createGame(
+            @Valid @RequestBody GameRequest request
+    ) {
+        GameResponse createdGame = gameService.createGame(request);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -40,11 +43,11 @@ public class GameController {
     }
 
     @PutMapping("/{id}")
-    public Game updateGame(
+    public GameResponse updateGame(
             @PathVariable Long id,
-            @Valid @RequestBody Game updatedGame
+            @Valid @RequestBody GameRequest request
     ) {
-        return gameService.updateGame(id, updatedGame);
+        return gameService.updateGame(id, request);
     }
 
     @DeleteMapping("/{id}")

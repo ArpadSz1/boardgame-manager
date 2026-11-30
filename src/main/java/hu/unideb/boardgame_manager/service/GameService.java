@@ -29,10 +29,13 @@ public class GameService {
     }
 
     public Game createGame(Game game) {
+        validatePlayerCount(game);
         return gameRepository.save(game);
     }
 
     public Game updateGame(Long id, Game updatedGame) {
+        validatePlayerCount(updatedGame);
+
         Game existingGame = getGameById(id);
 
         existingGame.setName(updatedGame.getName());
@@ -48,5 +51,16 @@ public class GameService {
     public void deleteGame(Long id) {
         Game existingGame = getGameById(id);
         gameRepository.delete(existingGame);
+    }
+
+    private void validatePlayerCount(Game game) {
+        if (game.getMinPlayers() != null
+                && game.getMaxPlayers() != null
+                && game.getMinPlayers() > game.getMaxPlayers()) {
+
+            throw new IllegalArgumentException(
+                    "A minimális játékosszám nem lehet nagyobb a maximális játékosszámnál."
+            );
+        }
     }
 }

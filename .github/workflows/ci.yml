@@ -36,6 +36,9 @@ jobs:
           chmod +x mvnw
           ./mvnw -B clean verify
 
+      - name: Build Docker image
+        run: docker build -t boardgame-manager:${{ github.sha }} .
+
       - name: Publish artifact to GitHub Packages
         if: github.event_name == 'push'
         env:
@@ -52,3 +55,5 @@ jobs:
             target/site/jacoco/
             target/checkstyle-result.xml
           if-no-files-found: ignore
+
+
